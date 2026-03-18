@@ -1,0 +1,103 @@
+--// Blue Panel GUI (No Rayfield)
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+
+-- MAIN FRAME
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 400, 0, 300)
+main.Position = UDim2.new(0.5, -200, 0.5, -150)
+main.BackgroundColor3 = Color3.fromRGB(10, 20, 40)
+main.BorderSizePixel = 0
+
+-- GLOW
+local stroke = Instance.new("UIStroke", main)
+stroke.Color = Color3.fromRGB(0, 170, 255)
+stroke.Thickness = 2
+
+-- TITLE BAR
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Text = "Blue Panel 🔵"
+title.BackgroundColor3 = Color3.fromRGB(0, 120, 200)
+title.TextColor3 = Color3.new(1,1,1)
+title.TextScaled = true
+
+-- DRAG SYSTEM
+local dragging, dragInput, dragStart, startPos
+
+title.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+    end
+end)
+
+title.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement then
+        dragInput = input
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        local delta = input.Position - dragStart
+        main.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+game:GetService("UserInputService").InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+-- BUTTON LAYOUT
+local layout = Instance.new("UIListLayout", main)
+layout.Padding = UDim.new(0, 10)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+
+-- BUTTON FUNCTION
+local function createButton(text, callback)
+    local btn = Instance.new("TextButton", main)
+    btn.Size = UDim2.new(1, -20, 0, 40)
+    btn.Position = UDim2.new(0, 10, 0, 50)
+    btn.Text = text
+    btn.BackgroundColor3 = Color3.fromRGB(0, 80, 150)
+    btn.TextColor3 = Color3.new(1,1,1)
+
+    btn.MouseButton1Click:Connect(callback)
+end
+
+-- FEATURES 🔥
+
+-- SPEED
+createButton("Speed Boost", function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100
+end)
+
+-- JUMP
+createButton("High Jump", function()
+    game.Players.LocalPlayer.Character.Humanoid.JumpPower = 120
+end)
+
+-- FLY
+createButton("Fly", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))()
+end)
+
+-- ESP
+createButton("ESP", function()
+    print("Insert your ESP here")
+end)
+
+-- RESET
+createButton("Reset Player", function()
+    game.Players.LocalPlayer.Character.Humanoid.Health = 0
+end)
