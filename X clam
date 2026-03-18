@@ -1,0 +1,133 @@
+--// X-Cutor Script Hub v2
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+
+-- MAIN
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0.8, 0, 0.8, 0)
+main.Position = UDim2.new(0.1, 0, 0.1, 0)
+main.BackgroundColor3 = Color3.fromRGB(15,15,25)
+main.BorderSizePixel = 0
+
+local stroke = Instance.new("UIStroke", main)
+stroke.Color = Color3.fromRGB(170,0,255)
+stroke.Thickness = 2
+
+-- TITLE
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "X-Cutor Hub"
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(200,100,255)
+title.BackgroundTransparency = 1
+
+-- TEXTBOX
+local box = Instance.new("TextBox", main)
+box.Size = UDim2.new(0.58,0,0.65,0)
+box.Position = UDim2.new(0.02,0,0.1,0)
+box.MultiLine = true
+box.PlaceholderText = "Paste or load script..."
+box.TextColor3 = Color3.new(1,1,1)
+box.BackgroundColor3 = Color3.fromRGB(25,25,35)
+
+-- EXECUTE
+local execute = Instance.new("TextButton", main)
+execute.Size = UDim2.new(0.28,0,0,40)
+execute.Position = UDim2.new(0.02,0,0.8,0)
+execute.Text = "EXECUTE"
+execute.BackgroundColor3 = Color3.fromRGB(120,0,200)
+
+-- CLEAR
+local clear = Instance.new("TextButton", main)
+clear.Size = UDim2.new(0.28,0,0,40)
+clear.Position = UDim2.new(0.32,0,0.8,0)
+clear.Text = "CLEAR"
+clear.BackgroundColor3 = Color3.fromRGB(70,0,120)
+
+-- SEARCH BAR
+local search = Instance.new("TextBox", main)
+search.Size = UDim2.new(0.35,0,0,40)
+search.Position = UDim2.new(0.62,0,0.1,0)
+search.PlaceholderText = "Search..."
+search.BackgroundColor3 = Color3.fromRGB(25,25,35)
+search.TextColor3 = Color3.new(1,1,1)
+
+-- LIST
+local listFrame = Instance.new("ScrollingFrame", main)
+listFrame.Size = UDim2.new(0.35,0,0.6,0)
+listFrame.Position = UDim2.new(0.62,0,0.2,0)
+listFrame.CanvasSize = UDim2.new(0,0,0,800)
+listFrame.BackgroundColor3 = Color3.fromRGB(20,20,30)
+
+local layout = Instance.new("UIListLayout", listFrame)
+layout.Padding = UDim.new(0,10)
+
+-- ADD SCRIPT FUNCTION
+local function addScript(name, code)
+    local btn = Instance.new("TextButton", listFrame)
+    btn.Size = UDim2.new(1,-10,0,45)
+    btn.Text = name
+    btn.BackgroundColor3 = Color3.fromRGB(60,0,100)
+    btn.TextColor3 = Color3.new(1,1,1)
+
+    btn.MouseButton1Click:Connect(function()
+        box.Text = code
+    end)
+end
+
+-- SCRIPT LIST 🔥
+
+addScript("Nameless Hub",
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source"))()')
+
+addScript("Dex Explorer",
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/peyton2465/Dex/master/out.lua"))()')
+
+addScript("Infinite Yield",
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()')
+
+addScript("Aimbot Universal",
+'print("outdated pls update script")')
+
+addScript("Blue Panel",
+'print("loadstring(game:HttpGet("https://raw.githubusercontent.com/script457/X-executor-v4/refs/heads/main/Boots")')
+
+addScript("Red Panel",
+'print("not working")')
+
+addScript("Hitbox Expander",
+'print("Insert hitbox script here")')
+
+addScript("Fly V3",
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))()')
+
+addScript("Fake Lag",
+'print("Insert fake lag script")')
+
+addScript("ESP",
+'print("Insert ESP script")')
+
+-- EXECUTE
+execute.MouseButton1Click:Connect(function()
+    local success, err = pcall(function()
+        loadstring(box.Text)()
+    end)
+    if not success then
+        warn(err)
+    end
+end)
+
+-- CLEAR
+clear.MouseButton1Click:Connect(function()
+    box.Text = ""
+end)
+
+-- SEARCH SYSTEM 🔍
+search:GetPropertyChangedSignal("Text"):Connect(function()
+    for _,v in pairs(listFrame:GetChildren()) do
+        if v:IsA("TextButton") then
+            v.Visible = string.find(string.lower(v.Text), string.lower(search.Text)) ~= nil
+        end
+    end
+end)
